@@ -246,10 +246,159 @@ box-shadow:0 10px 20px rgba(123,44,191,.6);
 <div class="gift">
 
 <p class="question">
-Will you stay with me forever, with the same love in your heart?
+Will
 </p>
 
 <div class="buttons">
 <span id="yesBtn">YES</span>
 <span class="no" id="noBtn">NO</span>
 </div>
+
+<!-- tamilBlock below -->
+
+</div>
+
+<!-- STORY -->
+<div id="story" style="display:none;margin-top:20px;">
+
+<p class="question">
+Idiii💖  
+<br>Click the heart 👇
+</p>
+
+<button id="heartBtn" class="heart-nav">
+❤️ Continue
+</button>
+
+<div id="tamilBlock" style="display:none; margin-top:20px;">
+
+<p class="tamil-love">
+நீ 
+</p>
+
+<p class="tamil-love">
+“என்ன 
+</p>
+
+<button id="tamilNext" class="next-btn">அடுத்து ❤️</button>
+
+</div>
+<div id="tamilBlock2" style="display:none; margin-top:20px;">
+
+
+
+<p class="tamil-love">
+நீ 
+</p>
+
+<p class="tamil-love">
+என் 
+</p>
+
+<p class="tamil-love">
+யார்மீதும் எனக்கு நம்பிக்கை இல்லை.<br>
+<p class="tamil-love">
+நீ என்னிடம்
+</p>
+
+<p class="tamil-love">
+அந்த
+</p>
+<button id="surpriseBtn" class="surprise-btn">
+💜 Surprise
+</button>
+
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+
+ const yesBtn=document.getElementById("yesBtn");
+ const story=document.getElementById("story");
+ const heartBtn=document.getElementById("heartBtn");
+ const tamilBlock=document.getElementById("tamilBlock");
+
+ yesBtn.addEventListener("click",()=>{
+   story.style.display="block";
+ });
+
+});
+</script>
+
+
+<div id="imgBox" style="display:none;margin-top:20px;">
+<img src="My Girl.jpg" style="max-width:100%;border-radius:15px;">
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const story = document.getElementById("story");
+const heartBtn = document.getElementById("heartBtn");
+const tamilStory = document.getElementById("tamilStory");
+const noBtn = document.getElementById("noBtn");
+
+yesBtn.addEventListener("click",()=>{
+ story.style.display="block";
+});
+
+yesBtn.addEventListener("click",()=>{
+ story.style.display="block";
+
+ // hide YES + question
+ document.querySelector(".buttons").style.display="none";
+ document.querySelector(".question").style.display="none";
+});
+
+
+// NO runaway
+noBtn.addEventListener("mousedown",(e)=>{
+ e.preventDefault();
+ noBtn.style.position="fixed";
+
+ const pad=20;
+ const maxX=window.innerWidth-noBtn.offsetWidth-pad;
+ const maxY=window.innerHeight-noBtn.offsetHeight-pad;
+
+ noBtn.style.left=Math.random()*maxX+"px";
+ noBtn.style.top=Math.random()*maxY+"px";
+});
+
+document.getElementById("heartBtn").addEventListener("click",()=>{
+
+ // show tamil
+ document.getElementById("tamilBlock").style.display="block";
+
+ // hide english line + continue button
+ document.querySelector("#story .question").style.display="none";
+ document.getElementById("heartBtn").style.display="none";
+
+});
+</script>
+
+<script>
+document.getElementById("tamilNext").addEventListener("click",()=>{
+
+ document.getElementById("tamilBlock").style.display="none";   // hide first tamil
+ document.getElementById("tamilBlock2").style.display="block"; // show second
+ document.getElementById("tamilNext").style.display="none";
+
+});
+
+</script>
+
+<script>
+document.getElementById("surpriseBtn").addEventListener("click",()=>{
+
+ document.getElementById("imgBox").style.display="block";
+
+ // optional: scroll to image smoothly
+ document.getElementById("imgBox").scrollIntoView({behavior:"smooth"});
+
+});
+</script>
+
+
+
+</body>
+</html>
